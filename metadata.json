@@ -1,0 +1,6 @@
+{
+  "name": "AI Teacher",
+  "description": "AI Teacher Assistant for lesson plans, worksheets, quizzes, assessments, and classroom management in Pakistan (Punjab/SNC & Urdu/English).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

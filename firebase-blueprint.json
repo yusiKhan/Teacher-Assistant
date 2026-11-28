@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Authenticated teacher profile and curriculum preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "country": { "type": "string" },
+        "province": { "type": "string" },
+        "district": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "schoolType": { "type": "string" },
+        "designation": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "experienceYears": { "type": "string" },
+        "gradesTaught": { "type": "string" },
+        "subjectsTaught": { "type": "string" },
+        "curriculum": { "type": "string" },
+        "mediumOfInstruction": { "type": "string" },
+        "subscriptionPlan": { "type": "string" },
+        "subscriptionStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "preferredLanguage", "curriculum", "subscriptionPlan", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "LessonPlan": {
+      "title": "LessonPlan",
+      "description": "Teacher lesson plan generated via AI or edited by teacher.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "curriculum": { "type": "string" },
+        "chapter": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "language": { "type": "string" },
+        "studentCount": { "type": "integer" },
+        "abilityLevel": { "type": "string" },
+        "resourcesAvailable": { "type": "string" },
+        "learningObjectives": { "type": "string" },
+        "slosText": { "type": "string" },
+        "contentJson": { "type": "string" },
+        "status": { "type": "string", "enum": ["READY", "COMPLETED"] },
+        "placeholderAi": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "subject", "topic", "curriculum", "durationMinutes", "language", "contentJson", "status", "createdAt", "updatedAt"]
+    },
+    "Worksheet": {
+      "title": "Worksheet",
+      "description": "Printable worksheet with student questions and teacher answer key.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "chapter": { "type": "string" },
+        "curriculum": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "language": { "type": "string" },
+        "questionCount": { "type": "integer" },
+        "questionTypesCsv": { "type": "string" },
+        "questionsJson": { "type": "string" },
+        "answerKeyJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "subject", "topic", "difficulty", "language", "questionCount", "questionsJson", "answerKeyJson", "createdAt", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Interactive MCQ quiz.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "language": { "type": "string" },
+        "timeLimitMinutes": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "questionsJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "subject", "topic", "difficulty", "language", "timeLimitMinutes", "questionCount", "questionsJson", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded student practice attempt score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "answersJson": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "quizTitle", "score", "totalQuestions", "correctCount", "timeTakenSeconds", "completedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Weekly exam paper with marking scheme and SLO mapping.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "chaptersCsv": { "type": "string" },
+        "topicsCsv": { "type": "string" },
+        "slosText": { "type": "string" },
+        "totalMarks": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "language": { "type": "string" },
+        "weekLabel": { "type": "string" },
+        "paperJson": { "type": "string" },
+        "markingSchemeJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "grade", "subject", "totalMarks", "durationMinutes", "language", "weekLabel", "paperJson", "markingSchemeJson", "createdAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Teacher-managed classroom.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "className": { "type": "string" },
+        "grade": { "type": "string" },
+        "subjectsCsv": { "type": "string" },
+        "completedLessonsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "grade", "subjectsCsv", "completedLessonsCount", "createdAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Private student record inside a teacher's classroom.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classroomId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "grade": { "type": "string" },
+        "latestAssessmentScore": { "type": "integer" },
+        "maxAssessmentScore": { "type": "integer" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classroomId", "studentName", "rollNumber", "grade", "latestAssessmentScore", "maxAssessmentScore", "createdAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Monday-Saturday teaching schedule task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "title": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayOfWeek", "title", "grade", "subject", "timeSlot", "completed", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI Teaching Assistant conversation metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "teachingLevel": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "teachingLevel", "language", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside an assistant conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "fromTeacher": { "type": "boolean" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "fromTeacher", "content", "createdAt"]
+    },
+    "CurriculumSlo": {
+      "title": "CurriculumSlo",
+      "description": "Imported or official curriculum SLO entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "province": { "type": "string" },
+        "board": { "type": "string" },
+        "curriculumName": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "topic": { "type": "string" },
+        "sloCode": { "type": "string" },
+        "sloDescription": { "type": "string" },
+        "referenceSource": { "type": "string" },
+        "version": { "type": "string" },
+        "verifiedImport": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "province", "board", "curriculumName", "academicYear", "grade", "subject", "sloCode", "sloDescription", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Teacher profile document owned exclusively by userId."
+    },
+    "/users/{userId}/lessonPlans/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonPlan" },
+      "description": "Teacher's saved lesson plans."
+    },
+    "/users/{userId}/worksheets/{worksheetId}": {
+      "schema": { "$ref": "#/entities/Worksheet" },
+      "description": "Teacher's saved worksheets."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Teacher's created quizzes."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Recorded student practice attempts."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Weekly assessments."
+    },
+    "/users/{userId}/classrooms/{classroomId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher classrooms."
+    },
+    "/users/{userId}/classrooms/{classroomId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Students enrolled in a classroom."
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Monday-Saturday weekly teaching schedule tasks."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "AI Teaching Assistant conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages in an assistant conversation."
+    },
+    "/users/{userId}/curriculumSlos/{sloId}": {
+      "schema": { "$ref": "#/entities/CurriculumSlo" },
+      "description": "Teacher-imported or local curriculum SLO entries."
+    },
+    "/curricula/{sloId}": {
+      "schema": { "$ref": "#/entities/CurriculumSlo" },
+      "description": "Admin-managed official verified curriculum SLO catalog."
+    }
+  }
+}
